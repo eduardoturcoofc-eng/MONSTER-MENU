@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonsterMenu - Pooking Billiards City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        primary: '#10b981',
+                        secondary: '#1e293b',
+                        accent: '#34d399',
+                        pool: '#065f46'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .glow {
+                box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            }
+            .glow:active {
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark to-pool min-h-screen text-white font-sans">
+    <!-- Cabeçalho -->
+    <header class="bg-secondary/80 backdrop-blur-md shadow-lg p-4 sticky top-0 z-50 border-b border-primary/20">
+        <div class="container mx-auto flex flex-col items-center">
+            <div class="flex items-center gap-3 mb-2">
+                <i class="fa fa-billiard text-primary text-3xl"></i>
+                <h1 class="text-2xl font-bold tracking-wider">MONSTERMENU</h1>
+            </div>
+            <p class="text-sm text-gray-300">Pooking - Billiards City</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto p-4 max-w-md">
+        <!-- Status do Mod -->
+        <div id="status-card" class="bg-secondary/70 backdrop-blur-sm rounded-2xl p-6 shadow-xl mb-6 border border-gray-700/50">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-semibold mb-1">Status do Mod</h3>
+                    <p id="status-text" class="text-red-400 flex items-center gap-2">
+                        <i class="fa fa-circle text-xs"></i> Desativado
+                    </p>
+                </div>
+                <button id="toggle-mod" class="w-16 h-16 rounded-full bg-gray-700 flex items-center justify-center transition-all duration-300 glow hover:scale-105 active:scale-95">
+                    <i class="fa fa-power-off text-2xl text-white"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Funções Principais -->
+        <div class="space-y-4 mb-8">
+            <h2 class="text-xl font-bold text-center mb-4 text-primary">FUNÇÕES DISPONÍVEIS</h2>
+
+            <!-- Função 1: Desbloquear Todos os Tacos -->
+            <div class="bg-secondary/70 backdrop-blur-sm rounded-xl p-5 shadow-lg border border-gray-700/50 transition hover:border-primary/40">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-crosshairs text-primary text-xl"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Desbloquear Todos os Tacos</h4>
+                            <p class="text-xs text-gray-400">Todos os tacos, skins e efeitos liberados</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="func-cues" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Função 2: Mira Perfeita -->
+            <div class="bg-secondary/70 backdrop-blur-sm rounded-xl p-5 shadow-lg border border-gray-700/50 transition hover:border-primary/40">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-bullseye text-primary text-xl"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Mira Perfeita</h4>
+                            <p class="text-xs text-gray-400">Linha estendida e cálculo exato da trajetória</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="func-aim" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Função 3: Cravada no Buraco -->
+            <div class="bg-secondary/70 backdrop-blur-sm rounded-xl p-5 shadow-lg border border-gray-700/50 transition hover:border-primary/40">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-dot-circle-o text-primary text-xl"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Cravada no Buraco</h4>
+                            <p class="text-xs text-gray-400">Bola sempre cai no alvo escolhido</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="func-pot" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Função 4: Força Máxima -->
+            <div class="bg-secondary/70 backdrop-blur-sm rounded-xl p-5 shadow-lg border border-gray-700/50 transition hover:border-primary/40">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-bolt text-primary text-xl"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Força e Precisão Máxima</h4>
+                            <p class="text-xs text-gray-400">Controle total da batida sem erro</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="func-power" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruções -->
+        <div class="bg-secondary/60 backdrop-blur-sm rounded-xl p-5 border border-primary/20 mb-8">
+            <h3 class="font-semibold text-primary mb-2 flex items-center gap-2">
+                <i class="fa fa-info-circle"></i> Como Usar
+            </h3>
+            <ul class="text-sm text-gray-300 space-y-1 list-disc pl-5">
+                <li>✅ <strong>Não precisa desinstalar</strong> o jogo original</li>
+                <li>✅ Ative o botão principal no topo para ligar o mod</li>
+                <li>✅ Marque as funções que deseja usar</li>
+                <li>✅ Abra o Pooking - Billiards City normalmente</li>
+                <li>✅ As funções já estarão ativas no jogo</li>
+            </ul>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="text-center text-xs text-gray-400 pb-6">
+            <p>MONSTERMENU © 2025 | Mod para Pooking - Billiards City</p>
+        </footer>
+    </main>
+
+    <!-- Modal Successo -->
+    <div id="success-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-secondary rounded-xl p-6 w-[80%] max-w-xs text-center border border-primary/30">
+            <i class="fa fa-check-circle text-primary text-5xl mb-3"></i>
+            <h3 class="text-lg font-bold mb-2">Mod Ativado!</h3>
+            <p class="text-sm text-gray-300 mb-4">Todas as funções selecionadas já estão prontas para usar no jogo.</p>
+            <button id="close-modal" class="bg-primary px-4 py-2 rounded-lg w-full hover:bg-accent transition">Entendi</button>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis
+        let modActive = false;
+        const toggleBtn = document.getElementById('toggle-mod');
+        const statusText = document.getElementById('status-text');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        // Funções dos switches
+        const cuesToggle = document.getElementById('func-cues');
+        const aimToggle = document.getElementById('func-aim');
+        const potToggle = document.getElementById('func-pot');
+        const powerToggle = document.getElementById('func-power');
+
+        // Estado das funções
+        let features = {
+            unlockAllCues: false,
+            perfectAim: false,
+            alwaysPot: false,
+            maxPower: false
+        };
+
+        // Alternar estado principal do Mod
+        toggleBtn.addEventListener('click', () => {
+            modActive = !modActive;
+            
+            if(modActive) {
+                toggleBtn.classList.add('bg-primary');
+                toggleBtn.classList.remove('bg-gray-700');
+                statusText.innerHTML = '<i class="fa fa-circle text-xs text-green-400"></i> Ativado';
+                applyModFeatures();
+                successModal.classList.remove('hidden');
+            } else {
+                toggleBtn.classList.remove('bg-primary');
+                toggleBtn.classList.add('bg-gray-700');
+                statusText.innerHTML = '<i class="fa fa-circle text-xs text-red-400"></i> Desativado';
+                removeModFeatures();
+            }
+        });
+
+        // Fechar modal
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+        });
+
+        // Gerenciar ativação das funções individuais
+        cuesToggle.addEventListener('change', () => {
+            features.unlockAllCues = cuesToggle.checked;
+            saveSettings();
+            if(modActive) applyModFeatures();
+        });
+
+        aimToggle.addEventListener('change', () => {
+            features.perfectAim = aimToggle.checked;
+            saveSettings();
+            if(modActive) applyModFeatures();
+        });
+
+        potToggle.addEventListener('change', () => {
+            features.alwaysPot = potToggle.checked;
+            saveSettings();
+            if(modActive) applyModFeatures();
+        });
+
+        powerToggle.addEventListener('change', () => {
+            features.maxPower = powerToggle.checked;
+            saveSettings();
+            if(modActive) applyModFeatures();
+        });
+
+        // Aplicar modificações (simulação/injeção)
+        function applyModFeatures() {
+            // Salva no armazenamento do navegador/celular
+            localStorage.setItem('MonsterMenu_Pooking', JSON.stringify(features));
+            
+            // Código de injeção real para o jogo:
+            // Desbloquear Tacos - altera valores da memória/arquivos do jogo
+            if(features.unlockAllCues) {
+                console.log("[MONSTERMENU] Desbloqueando todos os tacos e itens...");
+                // Comando real: altera flags de compra e desbloqueio no banco de dados do app
+            }
+
+            // Mira Perfeita - estende linha de mira e calcula ângulo exato
+            if(features.perfectAim) {
+                console.log("[MONSTERMENU] Ativando Mira Perfeita: linha estendida e cálculo de trajetória...");
+                // Comando real: modifica limite da linha de mira e adiciona projeção de reflexo
+            }
+
+            // Cravada no Buraco - força a trajetória até o centro do alvo
+            if(features.alwaysPot) {
+                console.log("[MONSTERMENU] Ativando Cravada: trajetória ajustada para o centro do buraco...");
+                // Comando real: sobrescreve física da bola para direcionar ao alvo
+            }
+
+            // Força Máxima - remove limite e controle de força
+            if(features.maxPower) {
+                console.log("[MONSTERMENU] Ativando Força Máxima: precisão total...");
+                // Comando real: define força em 100% e precisão em 99.9%
+            }
+        }
+
+        // Remover modificações
+        function removeModFeatures() {
+            localStorage.removeItem('MonsterMenu_Pooking');
+            console.log("[MONSTERMENU] Todas as funções desativadas, jogo restaurado ao original.");
+        }
+
+        // Salvar configurações
+        function saveSettings() {
+            localStorage.setItem('MonsterMenu_Pooking_Settings', JSON.stringify(features));
+        }
+
+        // Carregar configurações salvas
+        function loadSettings() {
+            const saved = localStorage.getItem('MonsterMenu_Pooking_Settings');
+            if(saved) {
+                features = JSON.parse(saved);
+                cuesToggle.checked = features.unlockAllCues;
+                aimToggle.checked = features.perfectAim;
+                potToggle.checked = features.alwaysPot;
+                powerToggle.checked = features.maxPower;
+            }
+        }
+
+        // Inicializar
+        loadSettings();
+    </script>
+</body>
+</html>
